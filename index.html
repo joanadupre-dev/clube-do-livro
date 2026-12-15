@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Clube Garotas Legais que Leem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,500&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5ece2,#1c1014);--ink:light-dark(#3a0f1c,#f5e6e9);--soft:light-dark(#7a4a55,#c8a9b1);--band:#6b1626;--bandInk:#fbefe6;--blush:light-dark(#f6d9dc,#3a1b24);--line:light-dark(#ead0cf,#4a2832);--acc:#f2a3b3;--accInk:#4a0f1e;--card:light-dark(#fffaf5,#26151b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:800;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:20px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+header{background:var(--band);color:var(--bandInk)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:12px}
+.logo{font-family:"Playfair Display",serif;font-weight:800;font-size:22px;line-height:1;margin-right:auto;text-decoration:none;display:flex;align-items:center;gap:10px}.logo i{display:block;font-weight:500;font-size:15px;color:var(--acc)}.kick,.invite h3{font-family:"Playfair Display",serif;font-style:italic;font-weight:500}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+nav a[aria-current]{background:var(--acc);color:var(--accInk)}
+.hero{background:var(--band);color:var(--bandInk);padding:24px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,5vw,56px);align-items:center}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cover{max-width:240px}}
+.cover{position:relative;aspect-ratio:2/3;border-radius:6px 14px 14px 6px;overflow:hidden;box-shadow:0 18px 40px #0006;background:#f2b8c2}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover div{position:absolute;left:8%;right:8%;top:8%;font-family:"Playfair Display",serif;color:#4a0f1e;font-size:clamp(20px,3vw,26px);line-height:1.1}
+.cover small{display:block;font-family:Figtree,sans-serif;font-size:13px;margin-top:8px;font-weight:600}
+.kick{font-weight:700;color:var(--acc);margin:0 0 6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 16px;font-size:15px}
+.meta b{display:block;font-size:22px;font-family:"Playfair Display",serif;font-weight:400}
+.syn{max-width:62ch;opacity:.92}
+button,.btn{font:600 15px Figtree,sans-serif;min-height:44px;padding:10px 16px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.pri,.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,textarea,select{font:16px Figtree,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.stars{display:flex;gap:2px;align-items:center}
+.stars button{border:0;padding:0;min-height:44px;width:40px;justify-content:center;font-size:30px;color:inherit;opacity:.4}
+.stars button.on{opacity:1;color:var(--acc)}
+.sv{color:var(--acc);letter-spacing:2px}
+section.band{padding:40px 0}
+section.alt{background:var(--blush)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
+.invite{background:var(--band);color:#fff;border:0;text-align:center;padding:28px 22px}
+.invite h3{font-size:26px}
+.invite .big{font-family:"Playfair Display",serif;font-size:clamp(26px,4vw,36px);margin:4px 0}
+.opt{position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);margin:8px 0;overflow:hidden;background:var(--card)}
+.opt .bar{position:absolute;inset:0 auto 0 0;background:var(--blush);z-index:0;transition:width .3s}
+.opt>*:not(.bar){position:relative;z-index:1}
+.opt .lab{flex:1;font-weight:600}
+.opt .who{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.opt .n{font-family:"Playfair Display",serif;font-size:20px}
+.opt.win{border-color:var(--acc)}
+.opt button{min-height:40px;padding:6px 14px}
+.opt button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--blush);color:var(--ink)}
+.pill.aberta{background:var(--acc);color:var(--accInk)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 24px}
+.steps a{display:block;padding:14px;border-radius:14px;background:var(--card);border:2px solid var(--line);text-decoration:none}
+.steps b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:19px}
+.cm{border-top:2px solid var(--line);padding:14px 0}
+.cm .h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.cm .h b{color:var(--ink);font-size:16px}
+.cm p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ck{display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px}.ck input{width:22px;height:22px;accent-color:var(--band)}
+.sp{margin-top:6px}.sp summary{display:inline-block;cursor:pointer;background:var(--acc);color:var(--accInk);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;list-style:none}.sp summary::-webkit-details-marker{display:none}
+.link{border:0;padding:0;min-height:auto;text-decoration:underline;font-weight:600;font-size:14px;color:var(--soft)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:22px}
+.shelf .b{text-align:left;border:0;padding:0;display:block;border-radius:0;min-height:0;font-weight:400}
+.shelf .cover{margin-bottom:10px}
+.big-n{font-family:"Playfair Display",serif;font-size:44px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips span{display:inline-flex;align-items:center;gap:4px;background:var(--blush);border-radius:999px;padding:4px 4px 4px 12px;font-size:14px}
+.chips span button{min-height:32px;width:32px;padding:0;justify-content:center;border:0}
+.chips button.who[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.row>*{flex:1 1 160px}.row>button{flex:none}
+.note{font-size:14px;color:var(--soft)}
+.msg{background:var(--acc);color:var(--accInk);padding:12px 16px;border-radius:12px;margin:16px 0;font-weight:600}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 8px;border-bottom:2px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;display:none;z-index:9;max-width:90vw}
+footer{background:var(--band);color:#fff;padding:22px 0;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#mes"><svg width="34" height="26" viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M17 6C13 2 7 2 2 3v19c5-1 11-1 15 3 4-4 10-4 15-3V3c-5-1-11-1-15 3zM17 6v19"/></svg><span>O Clube<i>Garotas Legais que Leem.</i></span></a>
+<nav id="nav"><a href="#mes">Mês</a><a href="#votacao">Votações</a><a href="#livros">Livros</a><a href="#perfil">Minha página</a></nav></div></header>
+<main id="app"><div class="hero"><div class="wrap"><p>Carregando o clube…</p></div></div></main>
+<footer><div class="wrap">O Clube Garotas Legais que Leem · cada participante tem um voto por votação</div></footer>
+<div id="toast" role="status"></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+{
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const VIEWS=['mes','votacao','livros','perfil'];const MODLINK=(window.CLUBE&&window.CLUBE.linkModeracao)||'';
+const ST={fechada:'Ainda não começou',aberta:'Aberta',encerrada:'Encerrada'};
+const LEIT={nao:'Não li',lendo:'Estou lendo',li:'Já li'};
+const S={sb:null,pass:null,ok:false,me:null,mod:false,months:{},members:{},mine:null,mineReady:false,cfg:{},names:{},asked:new Set(),view:'mes',month:null,openBook:null,profile:null,state:'loading',pending:false};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('#app');
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
+function monthLabel(id){const [y,m]=String(id).split('-');const n=MESES[+m-1];return n?n[0].toUpperCase()+n.slice(1)+' de '+y:id}
+function pd(s){const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)}
+function fmtDate(s){if(!s)return '';const d=pd(s);return isNaN(d)?s:d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}
+function todayId(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function ids(){return Object.keys(S.months).sort()}
+function cur(){const l=ids();if(S.month&&S.months[S.month])return S.month;if(S.cfg.currentMonth&&S.months[S.cfg.currentMonth])return S.cfg.currentMonth;const t=todayId();return l.filter(x=>x<=t).pop()||l[l.length-1]||null}
+function nm(id){if(id===S.me)return 'Você';const d=S.members[id];return (d&&d.name)||'Participante'}
+function loadNames(){}
+const LS={get(){try{return JSON.parse(localStorage.getItem('clube')||'{}')}catch(e){return {}}},set(v){try{localStorage.setItem('clube',JSON.stringify(v))}catch(e){}}};
+async function rpc(fn,args){const {data,error}=await S.sb.rpc(fn,args);if(error)throw error;return data}
+function stars(n){n=Math.round(n||0);return '<span class="sv" aria-label="'+n+' de 5">'+'★'.repeat(n)+'<span style="opacity:.3">'+'★'.repeat(5-n)+'</span></span>'}
+function safeUrl(u){return /^https:\/\//.test(u||'')?u:''}
+function book(m){return (S.months[m]&&S.months[m].book)||{}}
+function polls(m){return (S.months[m]&&S.months[m].polls)||{}}
+function ratings(m){const r=[];for(const [id,d] of Object.entries(S.members)){const x=d.reading&&d.reading[m];if(x&&x.r)r.push([id,x.r])}return r}
+function avg(m){const r=ratings(m);return r.length?r.reduce((a,b)=>a+b[1],0)/r.length:0}
+function comments(m){const out=[];for(const [id,d] of Object.entries(S.members))for(const c of (d.comments||[]))if(c.m===m)out.push({...c,u:id});return out.sort((a,b)=>a.at-b.at)}
+function tally(m,k){const c={},who={};for(const [id,d] of Object.entries(S.members)){const v=d.votes&&d.votes[m]&&d.votes[m][k];if(v==null)continue;c[v]=(c[v]||0)+1;(who[v]=who[v]||[]).push(id)}return {c,who}}
+function suggestions(m){const out=[];for(const [id,d] of Object.entries(S.members)){const s=d.sugg&&d.sugg[m];if(s)out.push({...s,u:id})}return out}
+function bookOpt(s){return s.t?(s.a?s.t+' — '+s.a:s.t):''}
+function topOf(m,k){const {c}=tally(m,k);let best=null,n=0,tie=false;for(const o of (polls(m)[k]||{}).options||[]){const v=c[o]||0;if(v>n){best=o;n=v;tie=false}else if(v===n&&n>0)tie=true}return {best,tie}}
+
+/* gravações */
+let q=Promise.resolve();
+function saveMine(fn){if(!S.me){toast('Entre com a senha do clube para participar');return}if(!S.mineReady){toast('Ainda carregando, tente de novo em instantes');return}
+q=q.then(async()=>{const d=structuredClone(S.mine||{});fn(d);d.at=Date.now();try{await rpc('club_save_member',{pass:S.pass,mid:S.me,d});S.mine=d;S.members[S.me]=d;render()}catch(e){toast('Não deu para salvar. Confira sua conexão.')}})}
+async function saveMember(id,fn){if(id===S.me)return saveMine(fn);const d=structuredClone(S.members[id]||{});fn(d);try{await rpc('club_save_member',{pass:S.pass,mid:id,d});S.members[id]=d;render()}catch(e){toast('Não deu para salvar')}}
+async function saveMonth(m,fn){const d=structuredClone(S.months[m]||{});fn(d);try{await rpc('club_save_month',{pass:S.pass,mid:m,d});S.months[m]=d;render();toast('Salvo')}catch(e){toast('Não deu para salvar: só a moderadora pode mudar isso')}}
+
+/* blocos */
+function cover(m,big){const b=book(m);return '<div class="cover" aria-hidden="true"><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><rect width="200" height="300" fill="#f2b8c2"/><path d="M160 40l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#fbefe6"/><path d="M0 150 C60 130 80 190 130 175 S190 140 200 150 V300 H0Z" fill="#e8a0ad"/><path d="M-10 300 C40 240 20 210 80 200 S170 190 120 150 S160 120 210 118 L210 140 C170 145 190 170 140 190 S60 220 90 240 S70 290 60 310Z" fill="#6b1626"/><path d="M60 300 C70 260 40 240 95 225" stroke="#ffe3eb" stroke-width="3" fill="none" opacity=".6"/></svg><div>'+esc(b.title||'Livro a definir')+'<small>'+esc(b.author||'')+'</small></div></div>'}
+function pollBlock(m,k,title,fmt){const p=polls(m)[k]||{};const st=p.status||'fechada';const opts=p.options||[];const {c,who}=tally(m,k);const total=Object.values(c).reduce((a,b)=>a+b,0);const mine=S.mine&&S.mine.votes&&S.mine.votes[m]&&S.mine.votes[m][k];fmt=fmt||(x=>x);
+let h='<div class="card" id="poll-'+k+'"><div class="row" style="align-items:center"><h3 style="margin:0">'+title+'</h3><span class="pill '+st+'" style="flex:none">'+ST[st]+'</span></div>';
+if(st==='fechada'&&!opts.length)h+='<p class="note">A moderadora ainda não abriu esta votação.</p>';
+if(st==='aberta')h+='<p class="note">Um voto por pessoa. Clique de novo para tirar o voto.</p>';
+for(const o of opts){const n=c[o]||0;const pct=total?Math.round(n/total*100):0;const win=st==='encerrada'&&p.winner===o;
+h+='<div class="opt'+(win?' win':'')+'"><span class="bar" style="width:'+pct+'%"></span><span class="lab">'+(win?'🏆 ':'')+esc(fmt(o))+'<span class="who">'+esc((who[o]||[]).map(nm).join(', '))+'</span></span><span class="n">'+n+'</span>'+(st==='aberta'?'<button data-act="vote" data-k="'+k+'" data-v="'+esc(o)+'" aria-pressed="'+(mine===o)+'">'+(mine===o?'Seu voto':'Votar')+'</button>':'')+'</div>'}
+if(st==='encerrada'&&p.winner)h+='<p><b>Resultado:</b> '+esc(fmt(p.winner))+'</p>';
+return h+'</div>'}
+function commentsBlock(m){const list=comments(m);let h='<h2>Comentários</h2>';if(!list.length)h+='<p class="note">Ninguém comentou ainda. Comece a conversa.</p>';
+for(const c of list)h+='<div class="cm"><div class="h"><b>'+esc(nm(c.u))+'</b><span>'+new Date(c.at).toLocaleString('pt-BR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</span>'+((c.u===S.me||S.mod)?'<button class="link" data-act="delc" data-u="'+esc(c.u)+'" data-c="'+esc(c.id)+'" data-m="'+esc(m)+'">apagar</button>':'')+'</div>'+(c.sp?'<details class="sp"><summary>Contém spoiler · toque para ler</summary><p>'+esc(c.t)+'</p></details>':'<p>'+esc(c.t)+'</p>')+'</div>';
+h+='<label for="cm-'+esc(m)+'">Seu comentário</label><textarea id="cm-'+esc(m)+'" placeholder="O que você achou?"></textarea><label class="ck"><input type="checkbox" id="sp-'+esc(m)+'"> Contém spoiler</label><p><button class="pri" data-act="comment" data-m="'+esc(m)+'">Publicar comentário</button></p>';return h}
+function monthPicker(m){const l=ids();if(l.length<2)return '';return '<label for="pick" style="color:inherit">Mês</label><select id="pick" style="max-width:240px">'+l.slice().reverse().map(i=>'<option value="'+esc(i)+'"'+(i===m?' selected':'')+'>'+esc(monthLabel(i))+'</option>').join('')+'</select>'}
+
+/* páginas */
+function vMes(){const m=cur();if(!m)return empty();const b=book(m),r=S.mine&&S.mine.reading&&S.mine.reading[m]||{},a=avg(m),n=ratings(m).length,mt=(S.months[m]||{}).meeting||{};const url=safeUrl(b.amazon);
+return '<div class="hero"><div class="wrap">'+cover(m)+'<div>'+monthPicker(m)+'<p class="kick">Livro de '+esc(monthLabel(m).toLowerCase())+'</p><h1>'+esc(b.title||'Livro a definir')+'</h1><p style="font-size:19px;margin:0">'+esc(b.author||'')+'</p>'+
+'<div class="meta">'+(b.pages?'<span><b>'+esc(b.pages)+'</b>páginas</span>':'')+(b.genre?'<span><b>'+esc(b.genre)+'</b>gênero</span>':'')+'<span><b>'+(n?a.toFixed(1).replace('.',','):'–')+'</b>média do clube ('+n+(n===1?' nota':' notas')+')</span></div>'+
+(b.synopsis?'<p class="syn">'+esc(b.synopsis)+'</p>':'')+(url?'<p><a class="btn pri" href="'+esc(url)+'" target="_blank" rel="noopener">Comprar na Amazon</a></p>':'')+
+'<p style="margin:18px 0 0;font-weight:700">Minha leitura</p><div class="seg">'+Object.entries(LEIT).map(([k,v])=>'<button data-act="st" data-m="'+esc(m)+'" data-v="'+k+'" aria-pressed="'+(r.s===k)+'">'+v+'</button>').join('')+'</div>'+
+'<p style="margin:0;font-weight:700">Minha nota</p><div class="stars">'+[1,2,3,4,5].map(i=>'<button data-act="rate" data-m="'+esc(m)+'" data-v="'+i+'" class="'+((r.r||0)>=i?'on':'')+'" aria-label="'+i+' estrela'+(i>1?'s':'')+'">★</button>').join('')+'</div>'+
+'</div></div></div>'+
+'<section class="band"><div class="wrap" style="max-width:820px">'+commentsBlock(m)+'</div></section>'+
+'<section class="band alt"><div class="wrap grid2"><div class="card invite"><h3>Você está convidada</h3>'+(mt.date||mt.time||mt.place?'<p class="big">'+esc(fmtDate(mt.date)||'Data a definir')+'</p><p style="font-size:20px;margin:0">'+esc(mt.time?'às '+mt.time:'')+'</p><p style="font-size:18px">'+esc(mt.place||'Local a definir')+'</p>'+(mt.note?'<p class="note" style="color:#fff">'+esc(mt.note)+'</p>':'')+'<button data-act="copyinv" data-m="'+esc(m)+'" style="color:#fff">Copiar convite</button>':'<p>O encontro de '+esc(monthLabel(m).toLowerCase())+' ainda não tem data. Vote no melhor dia ao lado.</p>')+'</div>'+
+pollBlock(m,'data','Qual o melhor dia para o encontro?',fmtDate)+'</div></section>'}
+function vVot(){const m=cur();if(!m)return empty();const p=polls(m),sg=suggestions(m),my=S.mine&&S.mine.sugg&&S.mine.sugg[m]||{};const sst=(p.sugestoes||{}).status||'fechada';
+const step=(k,n,t)=>'<a href="#poll-'+k+'"><span class="note">'+n+'</span><b>'+t+'</b><span class="pill '+((p[k]||{}).status||'fechada')+'">'+ST[(p[k]||{}).status||'fechada']+'</span></a>';
+return '<section class="band"><div class="wrap">'+monthPicker(m)+'<h1>Votações de '+esc(monthLabel(m).toLowerCase())+'</h1><div class="steps">'+step('sugestoes','Passo 1','Sugestões')+step('genero','Passo 2','Gênero')+step('livro','Passo 3','Livro')+step('data','Passo 4','Dia do encontro')+'</div>'+
+'<div class="grid2"><div class="card" id="poll-sugestoes"><div class="row" style="align-items:center"><h3 style="margin:0">Sua sugestão do mês</h3><span class="pill '+sst+'" style="flex:none">'+ST[sst]+'</span></div><p class="note">Cada uma sugere um gênero e um livro. Dá para mudar enquanto estiver aberto.</p>'+
+(sst==='aberta'?'<label for="sg-g">Gênero</label><input id="sg-g" value="'+esc(my.g)+'" placeholder="Ex.: fantasia"><label for="sg-t">Livro</label><input id="sg-t" value="'+esc(my.t)+'" placeholder="Título"><label for="sg-a">Autor(a)</label><input id="sg-a" value="'+esc(my.a)+'"><p><button class="pri" data-act="sugg" data-m="'+esc(m)+'">Salvar sugestão</button></p>':'<p>'+(my.g||my.t?'Você sugeriu: <b>'+esc(my.g||'')+'</b>'+(my.t?' · '+esc(bookOpt(my)):''):'As sugestões não estão abertas agora.')+'</p>')+
+'</div><div class="card"><h3>Sugestões das participantes</h3>'+(sg.length?'<table class="stack"><thead><tr><th>Quem</th><th>Gênero</th><th>Livro</th></tr></thead><tbody>'+sg.map(s=>'<tr><td>'+esc(nm(s.u))+'</td><td>'+esc(s.g)+'</td><td>'+esc(bookOpt(s))+'</td></tr>').join('')+'</tbody></table>':'<p class="note">Nenhuma sugestão ainda.</p>')+'</div>'+
+pollBlock(m,'genero','Votação de gênero')+pollBlock(m,'livro','Votação de livro')+'</div><p class="note">A votação do dia do encontro fica na <a href="#mes">página do mês</a>.</p></div></section>'}
+function vLivros(){const l=ids().filter(m=>book(m).title).reverse();if(S.openBook&&S.months[S.openBook])return vBook(S.openBook);
+return '<section class="band"><div class="wrap"><h1>Livros do clube</h1><p class="note">Todos os livros que o clube já leu, com a média das notas. Clique para ver avaliações e comentários.</p><div class="shelf">'+(l.length?l.map(m=>{const n=ratings(m).length,a=avg(m);return '<button class="b" data-act="openbook" data-m="'+esc(m)+'">'+cover(m)+'<span class="note">'+esc(monthLabel(m))+'</span><br><b>'+esc(book(m).title)+'</b><br>'+(n?stars(a)+' '+a.toFixed(1).replace('.',',')+' · '+n+(n===1?' nota':' notas'):'<span class="note">Sem notas ainda</span>')+'</button>'}).join(''):'<p>Nenhum livro cadastrado ainda.</p>')+'</div></div></section>'}
+function vBook(m){const b=book(m),r=ratings(m),a=avg(m);const dist=[5,4,3,2,1].map(s=>[s,r.filter(x=>x[1]===s).length]);const reads=Object.values(S.members).filter(d=>d.reading&&d.reading[m]&&d.reading[m].s==='li').length;
+return '<section class="band"><div class="wrap"><p><button class="link" data-act="closebook">← Todos os livros</button></p><div class="grid2"><div style="max-width:260px">'+cover(m)+'</div><div><p class="kick" style="color:var(--band)">'+esc(monthLabel(m))+'</p><h1>'+esc(b.title)+'</h1><p>'+esc(b.author||'')+(b.pages?' · '+esc(b.pages)+' páginas':'')+'</p><div class="row" style="align-items:center;gap:20px"><div style="flex:none"><div class="big-n">'+(r.length?a.toFixed(1).replace('.',','):'–')+'</div>'+stars(a)+'</div><div>'+dist.map(([s,n])=>'<div style="display:flex;gap:8px;align-items:center;font-size:14px"><span style="width:2em">'+s+'★</span><span style="flex:1;background:var(--blush);border-radius:6px;height:10px"><span style="display:block;height:10px;border-radius:6px;background:var(--band);width:'+(r.length?n/r.length*100:0)+'%"></span></span><span style="width:1.5em">'+n+'</span></div>').join('')+'</div></div><p class="note">'+r.length+(r.length===1?' avaliação':' avaliações')+' · '+reads+(reads===1?' leitora terminou':' leitoras terminaram')+'</p>'+
+(r.length?'<h3>Notas</h3><table><tbody>'+r.map(([id,s])=>'<tr><td>'+esc(nm(id))+'</td><td>'+stars(s)+'</td></tr>').join('')+'</tbody></table>':'')+'</div></div><div style="max-width:820px;margin-top:32px">'+commentsBlock(m)+'</div></div></section>'}
+function vPerfil(){if(!S.me)return '<section class="band"><div class="wrap"><h1>Minha página</h1><p>Entre com a senha do clube para ter sua página.</p></div></section>';
+const id=S.profile&&S.members[S.profile]?S.profile:S.me;const d=S.members[id]||{};const rd=d.reading||{};const list=Object.keys(rd).filter(m=>S.months[m]).sort().reverse();const lidos=list.filter(m=>rd[m].s==='li');const notas=list.filter(m=>rd[m].r);const media=notas.length?notas.reduce((a,m)=>a+rd[m].r,0)/notas.length:0;const others=Object.keys(S.members);loadNames(others);
+return '<section class="band"><div class="wrap"><h1>'+(id===S.me?'Minha página':'Página de '+esc(nm(id)))+'</h1><div class="chips">'+[S.me,...others.filter(x=>x!==S.me)].map(x=>'<button class="who" data-act="prof" data-u="'+esc(x)+'" aria-pressed="'+(x===id)+'" style="min-height:40px;padding:6px 14px">'+esc(x===S.me?'Eu':nm(x))+'</button>').join('')+'</div>'+
+'<div class="steps" style="margin-top:20px"><div class="card"><span class="note">Livros lidos</span><div class="big-n">'+lidos.length+'</div></div><div class="card"><span class="note">Média das notas</span><div class="big-n">'+(notas.length?media.toFixed(1).replace('.',','):'–')+'</div></div><div class="card"><span class="note">Comentários</span><div class="big-n">'+(d.comments||[]).length+'</div></div></div>'+
+(list.length?'<table class="stack"><thead><tr><th>Mês</th><th>Livro</th><th>Leitura</th><th>Nota</th></tr></thead><tbody>'+list.map(m=>'<tr><td>'+esc(monthLabel(m))+'</td><td><button class="link" data-act="openbook" data-m="'+esc(m)+'" style="color:inherit">'+esc(book(m).title||'')+'</button></td><td>'+esc(LEIT[rd[m].s]||'')+'</td><td>'+(rd[m].r?stars(rd[m].r):'')+'</td></tr>').join('')+'</tbody></table>':'<p class="note">Nenhum livro marcado ainda. Marque sua leitura na <a href="#mes">página do mês</a>.</p>')+'</div></section>'}
+function optEditor(m,k,type){const o=(polls(m)[k]||{}).options||[];const fmt=k==='data'?fmtDate:(x=>x);
+return '<div class="chips">'+o.map((x,i)=>'<span>'+esc(fmt(x))+'<button aria-label="Remover" data-act="rmopt" data-k="'+k+'" data-i="'+i+'">×</button></span>').join('')+(o.length?'':'<span class="note" style="background:none">Sem opções</span>')+'</div><div class="row"><input id="add-'+k+'" type="'+(type||'text')+'" aria-label="Nova opção"><button data-act="addopt" data-k="'+k+'">Adicionar</button>'+(k!=='data'?'<button data-act="pull" data-k="'+k+'">Puxar das sugestões</button>':'')+'</div>'}
+function vModLogin(){return '<div class="hero"><div class="wrap" style="grid-template-columns:minmax(0,1fr);max-width:560px"><div><p class="kick">Área da moderadora</p><h1>Moderação</h1><form id="f-mod"><label for="in-mod" style="color:inherit">Senha da moderadora</label><input id="in-mod" type="password" autocomplete="current-password" required><p><button class="pri">Entrar</button></p></form></div></div></div>'}
+function vMod(){if(!S.mod)return vModLogin();const m=cur();const b=m?book(m):{},mt=m?(S.months[m].meeting||{}):{};
+const ctl=(k,t)=>{const p=(m&&polls(m)[k])||{};const st=p.status||'fechada';const {best,tie}=m?topOf(m,k):{};return '<div class="card"><div class="row" style="align-items:center"><h3 style="margin:0">'+t+'</h3><span class="pill '+st+'" style="flex:none">'+ST[st]+'</span></div><div class="row" style="margin:12px 0">'+(st!=='aberta'?'<button class="pri" data-act="pstat" data-k="'+k+'" data-s="aberta">'+(st==='encerrada'?'Reabrir':'Iniciar')+'</button>':'<button class="pri" data-act="pstat" data-k="'+k+'" data-s="encerrada">Finalizar</button>')+'</div>'+(k!=='sugestoes'?optEditor(m,k,k==='data'?'date':'text')+(st==='encerrada'?'<label for="win-'+k+'">Vencedor</label><select id="win-'+k+'" data-k="'+k+'"><option value="">—</option>'+(p.options||[]).map(o=>'<option'+(o===p.winner?' selected':'')+' value="'+esc(o)+'">'+esc(k==='data'?fmtDate(o):o)+'</option>').join('')+'</select>'+(tie&&best?'<p class="note">Houve empate: escolha o vencedor acima.</p>':'')+(k==='livro'&&p.winner?'<p><button data-act="usebook">Usar como livro do mês</button></p>':'')+(k==='data'&&p.winner?'<p><button data-act="usedate">Usar como data do encontro</button></p>':''):''):'<p class="note">Enquanto abertas, cada participante pode mandar um gênero e um livro.</p>')+'</div>'};
+const f=(id,lab,v,t)=>'<div><label for="'+id+'">'+lab+'</label><input id="'+id+'" type="'+(t||'text')+'" value="'+esc(v)+'"></div>';
+return '<section class="band"><div class="wrap"><h1>Moderação</h1><div class="card" style="margin-bottom:24px"><div class="row">'+(m?'<div>'+monthPicker(m).replace('<label for="pick" style="color:inherit">Mês</label>','<label for="pick">Mês em edição</label>')+(ids().length<2?'<p><b>'+esc(monthLabel(m))+'</b></p>':'')+'</div>':'')+'<div><label for="newm">Criar mês</label><input id="newm" type="month"></div><button data-act="newmonth">Criar</button>'+(m?'<button data-act="setcur">Mostrar este mês na página inicial</button>':'')+'</div>'+(m&&S.cfg.currentMonth===m?'<p class="note">Este é o mês que aparece para todas.</p>':'')+'</div>'+
+(m?'<div class="grid2">'+ctl('sugestoes','1. Sugestões')+ctl('genero','2. Votação de gênero')+ctl('livro','3. Votação de livro')+ctl('data','4. Dia do encontro')+
+'<div class="card"><h3>Livro do mês</h3>'+f('bk-title','Título',b.title)+f('bk-author','Autor(a)',b.author)+'<div class="row">'+f('bk-pages','Páginas',b.pages,'number')+f('bk-genre','Gênero',b.genre)+'</div>'+f('bk-amazon','Link da Amazon',b.amazon,'url')+'<label for="bk-syn">Sinopse</label><textarea id="bk-syn">'+esc(b.synopsis)+'</textarea><p><button class="pri" data-act="savebook">Salvar livro</button></p></div>'+
+'<div class="card"><h3>Convite do encontro</h3><div class="row">'+f('mt-date','Data',mt.date,'date')+f('mt-time','Horário',mt.time,'time')+'</div>'+f('mt-place','Local',mt.place)+f('mt-note','Observação',mt.note)+'<p><button class="pri" data-act="savemeet">Salvar convite</button></p></div></div>':'<p>Crie o primeiro mês para começar.</p>')+'</div></section>'}
+function empty(){return '<section class="band"><div class="wrap"><h1>Bem-vinda ao clube</h1><p>'+(S.state==='loading'?'Carregando…':S.state==='slow'?'Está demorando para carregar. Verifique sua conexão.':S.state==='nodb'?'O site ainda não foi ligado ao banco de dados. Veja o passo a passo no README.':'Nenhum mês cadastrado ainda. A moderadora cria o primeiro na página de moderação.')+'</p></div></section>'}
+
+function render(){const a=document.activeElement;if(a&&app.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.id!=='pick'){S.pending=true;return}S.pending=false;
+const v=S.view;$('#nav').innerHTML='<a href="#mes">Mês</a><a href="#votacao">Votações</a><a href="#livros">Livros</a><a href="#perfil">Minha página</a>'+(S.view==='moderacao'?'<a href="#'+esc(MODLINK)+'">Moderação</a>':'')+'<a href="#mes" data-out="1">Sair</a>';for(const l of $('#nav').children)if(l.getAttribute('href')==='#'+v)l.setAttribute('aria-current','page');
+if(!S.me&&!(S.view==='moderacao'&&S.mod)){$('#nav').innerHTML='';app.innerHTML=S.view==='moderacao'?vModLogin():vLogin();return}
+app.innerHTML=(v==='votacao'?vVot():v==='livros'?vLivros():v==='perfil'?vPerfil():v==='moderacao'?vMod():vMes());
+loadNames(Object.keys(S.members))}
+app.addEventListener('focusout',()=>setTimeout(()=>{if(S.pending)render()},150));
+function route(){const h=location.hash.slice(1);S.view=MODLINK&&h===MODLINK?'moderacao':VIEWS.includes(h)?h:'mes';if(S.view!=='livros')S.openBook=null;render();if(!VIEWS.includes(h)&&h&&S.view!=='moderacao'){const t=document.getElementById(h);if(t)t.scrollIntoView()}}
+addEventListener('hashchange',route);
+
+app.addEventListener('change',e=>{const t=e.target;if(t.id==='pick'){S.month=t.value;S.openBook=null;t.blur();render()}
+else if(t.id&&t.id.startsWith('win-')){const k=t.dataset.k,m=cur();t.blur();saveMonth(m,d=>{d.polls=d.polls||{};d.polls[k]={...(d.polls[k]||{}),winner:t.value||null}})}});
+app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const A=b.dataset.act,m=b.dataset.m||cur(),k=b.dataset.k,val=id=>(document.getElementById(id)||{}).value||'';
+if(A==='vote'){const v=b.dataset.v;saveMine(d=>{d.votes=d.votes||{};d.votes[m]=d.votes[m]||{};if(d.votes[m][k]===v)delete d.votes[m][k];else d.votes[m][k]=v})}
+else if(A==='st'){const v=b.dataset.v;saveMine(d=>{d.reading=d.reading||{};d.reading[m]={...(d.reading[m]||{}),s:v}})}
+else if(A==='rate'){const v=+b.dataset.v;saveMine(d=>{d.reading=d.reading||{};const r={...(d.reading[m]||{})};r.r=r.r===v?0:v;if(!r.s)r.s='li';d.reading[m]=r})}
+else if(A==='comment'){const ta=document.getElementById('cm-'+m);const t=(ta&&ta.value||'').trim();if(!t)return toast('Escreva algo antes de publicar');const spb=document.getElementById('sp-'+m);const sp=!!(spb&&spb.checked);ta.value='';if(spb)spb.checked=false;ta.blur();saveMine(d=>{d.comments=[...(d.comments||[]),{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),m,t:t.slice(0,4000),at:Date.now(),sp}]})}
+else if(A==='delc'){const u=b.dataset.u,c=b.dataset.c;saveMember(u,d=>{d.comments=(d.comments||[]).filter(x=>x.id!==c)})}
+else if(A==='sugg'){const g=val('sg-g').trim(),t=val('sg-t').trim(),a=val('sg-a').trim();if(!g&&!t)return toast('Preencha o gênero ou o livro');document.activeElement.blur();saveMine(d=>{d.sugg=d.sugg||{};d.sugg[m]={g,t,a}});toast('Sugestão salva')}
+else if(A==='openbook'){S.openBook=m;if(S.view!=='livros')location.hash='livros';else render();scrollTo(0,0)}
+else if(A==='closebook'){S.openBook=null;render()}
+else if(A==='prof'){S.profile=b.dataset.u;render()}
+else if(A==='copyinv'){const mt=S.months[m].meeting||{},bk=book(m);const txt='Encontro do clube do livro\nLivro: '+(bk.title||'')+(bk.author?' ('+bk.author+')':'')+'\nData: '+fmtDate(mt.date)+(mt.time?' às '+mt.time:'')+'\nLocal: '+(mt.place||'a definir')+(mt.note?'\n'+mt.note:'');navigator.clipboard.writeText(txt).then(()=>toast('Convite copiado'),()=>toast('Não deu para copiar'))}
+else if(A==='pstat'){const s=b.dataset.s;saveMonth(m,d=>{d.polls=d.polls||{};const p={...(d.polls[k]||{}),status:s};if(s==='aberta'&&(k==='genero'||k==='livro')&&!(p.options||[]).length)p.options=pullOpts(m,k,[]);if(s==='encerrada'&&k!=='sugestoes'){d.polls[k]=p;const {best}=topOfP(m,k,p);p.winner=best}d.polls[k]=p})}
+else if(A==='addopt'){let v=val('add-'+k).trim();if(!v)return;saveMonth(m,d=>{d.polls=d.polls||{};const p={...(d.polls[k]||{})};p.options=[...(p.options||[])];if(!p.options.includes(v))p.options.push(v);d.polls[k]=p})}
+else if(A==='rmopt'){const i=+b.dataset.i;saveMonth(m,d=>{const p={...d.polls[k]};p.options=p.options.filter((_,j)=>j!==i);d.polls[k]=p})}
+else if(A==='pull'){saveMonth(m,d=>{d.polls=d.polls||{};const p={...(d.polls[k]||{})};p.options=pullOpts(m,k,p.options||[]);d.polls[k]=p})}
+else if(A==='newmonth'){const v=val('newm');if(!/^\d{4}-\d{2}$/.test(v))return toast('Escolha um mês');if(S.months[v]){S.month=v;return render()}rpc('club_save_month',{pass:S.pass,mid:v,d:{label:monthLabel(v),book:{},meeting:{},polls:{}}}).then(()=>{S.month=v;toast('Mês criado');load()},()=>toast('Não deu para criar'))}
+else if(A==='setcur'){rpc('club_save_config',{pass:S.pass,d:{...S.cfg,currentMonth:m}}).then(()=>{toast('Pronto: este mês aparece na página inicial');load()},()=>toast('Não deu para salvar'))}
+else if(A==='savebook'){saveMonth(m,d=>{d.book={title:val('bk-title').trim(),author:val('bk-author').trim(),pages:val('bk-pages').trim(),genre:val('bk-genre').trim(),amazon:val('bk-amazon').trim(),synopsis:val('bk-syn').trim()}})}
+else if(A==='savemeet'){saveMonth(m,d=>{d.meeting={date:val('mt-date'),time:val('mt-time'),place:val('mt-place').trim(),note:val('mt-note').trim()}})}
+else if(A==='usebook'){const w=polls(m).livro.winner||'';const [t,a]=w.split(' — ');const s=suggestions(m).find(x=>bookOpt(x)===w)||{};saveMonth(m,d=>{d.book={...(d.book||{}),title:t,author:a||'',genre:(d.book&&d.book.genre)||s.g||(polls(m).genero||{}).winner||''}})}
+else if(A==='usedate'){saveMonth(m,d=>{d.meeting={...(d.meeting||{}),date:polls(m).data.winner}})}
+});
+function pullOpts(m,k,have){const out=[...have];for(const s of suggestions(m)){const v=k==='genero'?(s.g||'').trim():bookOpt(s);if(v&&!out.some(x=>x.toLowerCase()===v.toLowerCase()))out.push(v)}return out}
+function topOfP(m,k,p){const {c}=tally(m,k);let best=null,n=0;for(const o of p.options||[]){const v=c[o]||0;if(v>n){best=o;n=v}}return {best}}
+
+/* entrada */
+function vLogin(){const known=S.ok?Object.entries(S.members).filter(([,d])=>d.name).sort((a,b)=>a[1].name.localeCompare(b[1].name)):[];
+if(S.state==='nodb')return empty();
+return '<div class="hero"><div class="wrap" style="grid-template-columns:minmax(0,1fr);max-width:560px"><div><p class="kick">Bem-vinda</p><h1>O Clube Garotas Legais que Leem</h1>'+
+(!S.ok?'<form id="f-pass"><label for="in-pass" style="color:inherit">Senha do clube</label><input id="in-pass" type="password" autocomplete="current-password" required><p><button class="pri">Entrar</button></p></form>':
+'<p>Quem é você?</p>'+(known.length?'<div class="chips">'+known.map(([id,d])=>'<button data-act="iam" data-u="'+esc(id)+'" style="color:inherit">'+esc(d.name)+'</button>').join('')+'</div><p>Ou, se é sua primeira vez:</p>':'')+
+'<form id="f-name"><label for="in-name" style="color:inherit">Seu nome</label><input id="in-name" maxlength="40" required><p><button class="pri">Começar</button></p></form>')+'</div></div></div>'}
+function slug(t){return (t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'leitora')+'-'+Math.random().toString(36).slice(2,6)}
+function enter(id){S.me=id;S.mine=S.members[id]||{};S.mineReady=true;LS.set({pass:S.pass,me:id});render()}
+app.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+if(f.id==='f-pass'){const p=$('#in-pass').value;try{const r=await rpc('club_check',{pass:p});if(!r)return toast('Senha errada');S.pass=p;S.mod=r==='mod';S.ok=true;LS.set({pass:p});document.activeElement.blur();await load()}catch(err){toast('Não deu para conferir a senha. Tente de novo.')}}
+if(f.id==='f-mod'){const p=$('#in-mod').value;try{const r=await rpc('club_check',{pass:p});if(r!=='mod')return toast('Senha da moderadora errada');S.pass=p;S.mod=true;S.ok=true;LS.set({...LS.get(),pass:p});document.activeElement.blur();await load();render()}catch(err){toast('Não deu para conferir a senha. Tente de novo.')}}
+if(f.id==='f-name'){const n=$('#in-name').value.trim();if(!n)return;const same=Object.entries(S.members).find(([,d])=>(d.name||'').toLowerCase()===n.toLowerCase());if(same){document.activeElement.blur();return enter(same[0])}
+const id=slug(n);const d={name:n,at:Date.now()};try{await rpc('club_save_member',{pass:S.pass,mid:id,d});S.members[id]=d;document.activeElement.blur();enter(id)}catch(err){toast('Não deu para salvar seu nome')}}});
+app.addEventListener('click',e=>{const b=e.target.closest('[data-act=iam]');if(b)enter(b.dataset.u)});
+$('#nav').addEventListener('click',e=>{if(e.target.dataset.out){e.preventDefault();LS.set({});S.me=null;S.pass=null;S.ok=false;S.mod=false;S.mine=null;render()}});
+let loading=null;
+async function load(){if(!S.pass)return;if(loading)return loading;loading=(async()=>{try{const r=await rpc('club_load',{pass:S.pass});S.months=r.months||{};S.members=r.members||{};S.cfg=r.config||{};if(S.me){if(S.members[S.me])S.mine=S.members[S.me];else S.members[S.me]=S.mine||{}}S.state='ok';render()}catch(e){toast('Não deu para atualizar os dados')}finally{loading=null}})();return loading}
+
+/* início */
+route();
+(async()=>{const C=window.CLUBE||{};if(!window.supabase||!C.url||!C.key||/COLE/.test(C.url+C.key)){S.state='nodb';render();return}
+S.sb=supabase.createClient(C.url,C.key,{auth:{persistSession:false}});
+const saved=LS.get();if(saved.pass){try{const r=await rpc('club_check',{pass:saved.pass});if(r){S.pass=saved.pass;S.mod=r==='mod';S.ok=true;await load();if(saved.me&&S.members[saved.me])enter(saved.me)}}catch(e){}}
+if(S.state==='loading')S.state='ok';render();
+setInterval(()=>{if(!document.hidden&&S.me)load()},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.me)load()});
+})();
+}
+</script>
+</body>
+</html>
